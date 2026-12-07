@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 重點整理 - 練習</title>
+</head>
+
+<body>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+
+        // 1. 資料轉換map()，取出所需要的欄位
+        // 2. 資料清洗 null, undefined, 多餘的空白
+        // 3. 過濾篩選 臺中市房價低於3800元的旅館
+        // 4. 分頁 每頁20筆，可以指定頁碼
+
+        $(function () {
+            $.ajax({
+                type: "GET",
+                url: "js/HotelList.json",
+                dataType: "json",
+                success: showdata,
+                error: function () {
+                    Swal.fire({
+                        title: "連線錯誤",
+                        text: "旅館資料API讀取錯誤，請聯絡管理者。",
+                        icon: "error"
+                    });
+                }
+            });
+        });
+
+        function showdata(data) {
+            console.log(data.Hotels);
+
+            // 1. 資料轉換map()，取出所需要的欄位
+            // 2. 資料清洗 null, undefined, 多餘的空白
+            const cleanHotelData = normalize(data.Hotels);
+            console.log("清洗後的資料: ", cleanHotelData);
+
+            // 3. 過濾篩選 臺中市房價低於3800元的旅館
+            //延伸 找出最低房價介於 2,000~4,000元的旅宿
+            //延伸 排除沒有電話、沒有房價的旅館
+            const filterHotelData = cleanHotelData.filter(function (item) {
+                return item.city === "臺中市" && item.lowestPrice < 3800
+            });
+            console.log("臺中市房價低於3800元的旅館資料: ", filterHotelData);
+
+            // 4. 分頁 每頁20筆，可以指定頁碼
+            const pageSize = 20;
+            const page = 11;
+            const pageData = pagination(filterHotelData, pageSize, page);
+            console.log("第" + page + "頁的結果: ", pageData);
+
+        }
+
+
+
+        //資料清洗的自訂函式（副程式）
+        function normalize(data) {
+            return data.map(function (item, index) {
+                return {
+                    id: index + 1,
+                    name: (item.HotelName ?? "未提供").trim(),
+                    city: (item.PostalAddress.City ?? "未提供").trim(),
+                    tel: (item.Telephones[0].Tel ?? "未提供").trim(),
+                    // 【修正這裡】：因為 LowestPrice 是數字，不能用 .trim()，直接給值或預設 0 即可
+                    lowestPrice: item.LowestPrice ?? 0,
+                    description: (item.Description ?? "未提供").trim(),
+                }
+            });
+        }
+
+        function pagination(data, pageSize, page) {
+            const start = (page - 1) * pageSize;
+            const end = start + pageSize;
+
+            return data.slice(start, end);
+        }
+
+    </script>
+</body>
+
+</html>

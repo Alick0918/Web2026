@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>產品管理系統｜ERP</title>
+
+    <!-- Bootstrap：沿用課堂專案中的本機檔案 -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/myall.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --erp-primary: #244a73;
+            --erp-primary-dark: #193653;
+            --erp-accent: #3b82a0;
+            --erp-bg: #f3f6fa;
+            --erp-card: #ffffff;
+            --erp-text: #243447;
+            --erp-muted: #718096;
+            --erp-border: #e3eaf1;
+            --erp-sidebar-width: 250px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--erp-bg);
+            color: var(--erp-text);
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            font-size: 15px;
+        }
+
+        .erp-layout {
+            min-height: 100vh;
+        }
+
+        /* 左側導覽列 */
+        .erp-sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1030;
+            width: var(--erp-sidebar-width);
+            padding: 24px 16px;
+            color: #eaf1f8;
+            background: linear-gradient(180deg, var(--erp-primary-dark), #203f60);
+            box-shadow: 4px 0 18px rgba(25, 54, 83, .08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 26px;
+            border-bottom: 1px solid rgba(255, 255, 255, .13);
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 12px;
+            color: var(--erp-primary-dark);
+            background: #fff;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .brand-caption {
+            margin-top: 2px;
+            color: #b8c9da;
+            font-size: 11px;
+            letter-spacing: 1.2px;
+        }
+
+        .nav-caption {
+            margin: 25px 10px 10px;
+            color: #9eb4c9;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+        }
+
+        .erp-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 5px 0;
+            padding: 12px 13px;
+            border-radius: 9px;
+            color: #d5e1ec;
+            text-decoration: none;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+
+        .erp-nav-link i {
+            width: 20px;
+            font-size: 17px;
+            text-align: center;
+        }
+
+        .erp-nav-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, .10);
+            transform: translateX(2px);
+        }
+
+        .erp-nav-link.active {
+            color: #fff;
+            background: #315f88;
+            box-shadow: inset 3px 0 #8fd0e2;
+        }
+
+        .sidebar-note {
+            position: absolute;
+            right: 16px;
+            bottom: 20px;
+            left: 16px;
+            padding: 13px;
+            border: 1px solid rgba(255, 255, 255, .13);
+            border-radius: 10px;
+            color: #c5d3e0;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* 主要內容與頂部資訊列 */
+        .erp-main {
+            min-height: 100vh;
+            margin-left: var(--erp-sidebar-width);
+        }
+
+        .erp-topbar {
+            display: flex;
+            min-height: 72px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 34px;
+            border-bottom: 1px solid var(--erp-border);
+            background: #fff;
+        }
+
+        .breadcrumb-text {
+            color: var(--erp-muted);
+            font-size: 13px;
+        }
+
+        .breadcrumb-text strong {
+            color: var(--erp-text);
+            font-weight: 600;
+        }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            border-radius: 50%;
+            color: #fff;
+            background: var(--erp-accent);
+            font-weight: 700;
+        }
+
+        .user-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .user-role {
+            color: var(--erp-muted);
+            font-size: 11px;
+        }
+
+        .erp-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 34px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .page-eyebrow {
+            margin-bottom: 7px;
+            color: var(--erp-accent);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .page-title {
+            margin: 0;
+            color: #1e344b;
+            font-size: clamp(23px, 3vw, 29px);
+            font-weight: 700;
+        }
+
+        .page-description {
+            margin: 8px 0 0;
+            color: var(--erp-muted);
+            font-size: 14px;
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border: 1px solid #d7e9e2;
+            border-radius: 30px;
+            color: #28745b;
+            background: #f0faf5;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #39a77b;
+        }
+
+        .erp-card {
+            overflow: hidden;
+            border: 1px solid var(--erp-border);
+            border-radius: 14px;
+            background: var(--erp-card);
+            box-shadow: 0 5px 20px rgba(31, 55, 80, .045);
+            animation: card-enter .35s ease both;
+        }
+
+        .erp-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--erp-border);
+        }
+
+        .section-icon {
+            display: grid;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            border-radius: 10px;
+            color: var(--erp-primary);
+            background: #edf4fa;
+            font-size: 18px;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            margin-top: 3px;
+            color: var(--erp-muted);
+            font-size: 12px;
+        }
+
+        .erp-card-body {
+            padding: 26px;
+        }
+
+        .form-label {
+            margin-bottom: 8px;
+            color: #40536a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .required-mark {
+            margin-left: 3px;
+            color: #d45d5d;
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 45px;
+            border-color: #dce4ec;
+            border-radius: 8px;
+            color: var(--erp-text);
+            font-size: 14px;
+            box-shadow: none !important;
+        }
+
+        textarea.form-control {
+            min-height: 92px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #75a9c5;
+            box-shadow: 0 0 0 3px rgba(59, 130, 160, .11) !important;
+        }
+
+        .form-control.is-valid,
+        .form-select.is-valid {
+            border-color: #45a77d;
+        }
+
+        .form-control.is-invalid,
+        .form-select.is-invalid {
+            border-color: #dc6666;
+        }
+
+        .form-hint {
+            margin-top: 6px;
+            color: #8795a5;
+            font-size: 11px;
+        }
+
+        .quantity-value {
+            color: var(--erp-primary);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .form-range {
+            margin-top: 8px;
+            accent-color: var(--erp-accent);
+        }
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            color: #8b98a7;
+            font-size: 11px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--erp-border);
+        }
+
+        .btn {
+            min-height: 41px;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all .2s ease;
+        }
+
+        .btn-primary {
+            border-color: var(--erp-primary);
+            background: var(--erp-primary);
+        }
+
+        .btn-primary:hover {
+            border-color: var(--erp-primary-dark);
+            background: var(--erp-primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-secondary {
+            border-color: #d5dee7;
+            color: #526276;
+            background: #fff;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #f2f5f8;
+        }
+
+        .btn-success {
+            border-color: #27845f;
+            background: #27845f;
+        }
+
+        /* 資料確認區 */
+        #showmsg {
+            margin-top: 22px;
+        }
+
+        .confirm-panel {
+            border: 1px solid #d9e6ef;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 5px 20px rgba(31, 55, 80, .045);
+        }
+
+        .confirm-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid #e5edf3;
+            background: #f5f9fc;
+        }
+
+        .confirm-header h2 {
+            margin: 0;
+            color: #244a73;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .confirm-header p {
+            margin: 5px 0 0;
+            color: var(--erp-muted);
+            font-size: 12px;
+        }
+
+        .confirm-body {
+            padding: 22px 24px;
+        }
+
+        .confirm-row {
+            display: flex;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .confirm-row:last-of-type {
+            border-bottom: 0;
+        }
+
+        .confirm-label {
+            width: 105px;
+            flex-shrink: 0;
+            color: #7a8999;
+            font-size: 13px;
+        }
+
+        .confirm-value {
+            color: #263b50;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .erp-footer {
+            padding: 20px 0 5px;
+            color: #9aa6b3;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @keyframes card-enter {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            :root {
+                --erp-sidebar-width: 210px;
+            }
+
+            .erp-topbar {
+                padding: 14px 22px;
+            }
+
+            .erp-content {
+                padding: 26px 22px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .erp-sidebar {
+                position: relative;
+                width: 100%;
+                padding: 12px 16px;
+            }
+
+            .brand {
+                padding: 0 4px 12px;
+            }
+
+            .nav-caption,
+            .sidebar-note {
+                display: none;
+            }
+
+            .erp-nav {
+                display: flex;
+                gap: 6px;
+                overflow-x: auto;
+                padding-top: 10px;
+            }
+
+            .erp-nav-link {
+                flex: 0 0 auto;
+                margin: 0;
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            .erp-nav-link:hover {
+                transform: none;
+            }
+
+            .erp-main {
+                margin-left: 0;
+            }
+
+            .erp-topbar {
+                min-height: 58px;
+                padding: 11px 17px;
+            }
+
+            .erp-content {
+                padding: 24px 15px;
+            }
+
+            .page-heading {
+                flex-direction: column;
+            }
+
+            .erp-card-body {
+                padding: 20px 17px;
+            }
+
+            .erp-card-header {
+                padding: 17px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .user-name {
+                display: none;
+            }
+
+            .form-actions,
+            .confirm-actions {
+                flex-direction: column-reverse;
+            }
+
+            .form-actions .btn,
+            .confirm-actions .btn {
+                width: 100%;
+            }
+
+            .confirm-body {
+                padding: 17px;
+            }
+
+            .confirm-label {
+                width: 85px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="erp-layout">
+        <!-- 側邊導覽列：保留原本頁面連結 -->
+        <aside class="erp-sidebar">
+            <div class="brand">
+                <div class="brand-mark"><i class="bi bi-box-seam"></i></div>
+                <div>
+                    <div class="brand-name">NEXUS ERP</div>
+                    <div class="brand-caption">ENTERPRISE SYSTEM</div>
+                </div>
+            </div>
+
+            <div class="nav-caption">主選單 MAIN MENU</div>
+            <nav class="erp-nav">
+                <a class="erp-nav-link" href="#"><i class="bi bi-grid-1x2"></i>首頁</a>
+                <a class="erp-nav-link active" href="/20261110-ch8-forms-CRUD-C.html">
+                    <i class="bi bi-file-earmark-plus"></i>產品建檔
+                </a>
+                <a class="erp-nav-link" href="/20261112-ch8-forms-CRUD-R.html">
+                    <i class="bi bi-list-ul"></i>產品列表
+                </a>
+            </nav>
+
+            <div class="sidebar-note">
+                <i class="bi bi-shield-check me-1"></i> 企業資源管理系統
+                <br>Product Management Module
+            </div>
+        </aside>
+
+        <main class="erp-main">
+            <!-- 頂部資訊列 -->
+            <header class="erp-topbar">
+                <div class="breadcrumb-text">
+                    系統管理 <i class="bi bi-chevron-right mx-1"></i>
+                    <strong>產品管理</strong>
+                </div>
+                <div class="topbar-user">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <div class="user-name">系統管理員</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="erp-content">
+                <!-- 頁面標題 -->
+                <div class="page-heading">
+                    <div>
+                        <div class="page-eyebrow">PRODUCT MANAGEMENT</div>
+                        <h1 class="page-title">產品建檔</h1>
+                        <p class="page-description">建立產品基本資料，完成欄位確認後即可送出至系統。</p>
+                    </div>
+                    <span class="status-chip"><span class="status-dot"></span>系統服務正常</span>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <!-- 產品建檔表單 -->
+                        <section class="erp-card">
+                            <div class="erp-card-header">
+                                <div class="section-icon"><i class="bi bi-pencil-square"></i></div>
+                                <div>
+                                    <h2 class="section-title">產品基本資料</h2>
+                                    <div class="section-subtitle">請依序填寫以下產品資訊，標示 * 為必要欄位</div>
+                                </div>
+                            </div>
+
+                            <div class="erp-card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label for="pname" class="form-label">產品名稱<span
+                                                class="required-mark">*</span></label>
+                                        <input type="text" class="form-control" placeholder="請輸入產品名稱" id="pname">
+                                        <div class="form-hint">字數限制：2–6 字</div>
+                                        <div class="valid-feedback">符合規定</div>
+                                        <div class="invalid-feedback">產品名稱需為 2–6 字</div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="price" class="form-label">產品價格<span
+                                                class="required-mark">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">NT$</span>
+                                            <input type="number" class="form-control" id="price" min="1" max="100"
+                                                value="50">
+                                        </div>
+                                        <div class="form-hint">請輸入 1–100 之間的價格</div>
+                                        <div class="valid-feedback">符合規定</div>
+                                        <div class="invalid-feedback">價格需介於 1–100</div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="num" class="form-label">產品數量</label>
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <span class="form-hint mt-0">請拖曳滑桿設定數量</span>
+                                            <span class="quantity-value"><span id="num-text">50</span><small
+                                                    class="ms-1 fs-6">個</small></span>
+                                        </div>
+                                        <input type="range" class="form-range" min="1" max="100" step="1" value="50"
+                                            id="num">
+                                        <div class="range-labels"><span>1 個</span><span>100 個</span></div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="category" class="form-label">產品分類<span
+                                                class="required-mark">*</span></label>
+                                        <select name="" id="category" class="form-select">
+                                            <option value="" disabled selected>請選擇產品分類</option>
+                                            <option value="零食">零食</option>
+                                            <option value="乳製品">乳製品</option>
+                                            <option value="飲料">飲料</option>
+                                            <option value="乾果類">乾果類</option>
+                                        </select>
+                                        <div class="valid-feedback">已選擇分類</div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="remark" class="form-label">產品備註<span
+                                                class="required-mark">*</span></label>
+                                        <textarea id="remark" class="form-control" placeholder="請輸入產品需注意的事項"></textarea>
+                                        <div class="form-hint">字數限制：2–10 字</div>
+                                        <div class="valid-feedback">符合規定</div>
+                                        <div class="invalid-feedback">備註需為 2–10 字</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-outline-secondary" id="reset-btn">
+                                        <i class="bi bi-arrow-counterclockwise me-1"></i>清除重填
+                                    </button>
+                                    <button type="button" class="btn btn-primary" id="ok-btn">
+                                        確認資料 <i class="bi bi-arrow-right ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 產品建檔資料確認：保留原本 showmsg ID -->
+                        <div class="d-none" id="showmsg">
+                            <div class="confirm-panel">
+                                <div class="confirm-header">
+                                    <h2><i class="bi bi-clipboard-check me-2"></i>產品建檔資料確認</h2>
+                                    <p>請再次確認資料內容，確認無誤後送出建立產品資料。</p>
+                                </div>
+                                <div class="confirm-body">
+                                    <!-- JavaScript 會將確認資料放在這裡 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="erp-footer">NEXUS ERP &copy; 2026 Product Management System</footer>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        let flag_pname = false;
+        let flag_price = true;
+        let flag_category = false;
+        let flag_remark = false;
+
+        $(function () {
+            //產品名稱
+            $("#pname").on("change", function () {
+                if ($(this).val().length > 1 && $(this).val().length < 7) {
+                    $(this).removeClass("is-invalid");
+                    $(this).addClass("is-valid");
+                    flag_pname = true;
+                } else {
+                    $(this).removeClass("is-valid");
+                    $(this).addClass("is-invalid");
+                    flag_pname = false;
+                }
+            });
+
+            //價格
+            $("#price").on("change", function () {
+                if ($(this).val() > 0 && $(this).val() < 101) {
+                    $(this).removeClass("is-invalid");
+                    $(this).addClass("is-valid");
+                    flag_price = true;
+                } else {
+                    $(this).removeClass("is-valid");
+                    $(this).addClass("is-invalid");
+                    flag_price = false;
+                }
+            });
+
+            //數量 (使用 input 事件讓滑桿拉動時能即時連動數字)
+            $("#num").on("input", function () {
+                $("#num-text").text($(this).val());
+            });
+
+            //產品分類
+            $("#category").on("change", function () {
+                console.log($(this).val());
+                $(this).removeClass("is-invalid");
+                $(this).addClass("is-valid");
+                flag_category = true;
+            });
+
+            //產品備註
+            $("#remark").on("change", function () {
+                if ($(this).val().length > 1 && $(this).val().length < 11) {
+                    $(this).removeClass("is-invalid");
+                    $(this).addClass("is-valid");
+                    flag_remark = true;
+                } else {
+                    $(this).removeClass("is-valid");
+                    $(this).addClass("is-invalid");
+                    flag_remark = false;
+                }
+            });
+
+            //按鈕監聽 #ok-btn
+            $("#ok-btn").on("click", function () {
+                if (flag_pname && flag_price && flag_category && flag_remark) {
+                    $("#showmsg").removeClass("d-none");
+
+                    const pname = $("#pname").val();
+                    const price = $("#price").val();
+                    const num = $("#num").val();
+                    const category = $("#category").val();
+                    const remark = $("#remark").val();
+
+                    let strHTML = `
+                        <div class="confirm-row">
+                            <div class="confirm-label">產品名稱</div>
+                            <div class="confirm-value">${pname}</div>
+                        </div>
+                        <div class="confirm-row">
+                            <div class="confirm-label">產品價格</div>
+                            <div class="confirm-value">NT$ ${price}</div>
+                        </div>
+                        <div class="confirm-row">
+                            <div class="confirm-label">產品數量</div>
+                            <div class="confirm-value">${num} 個</div>
+                        </div>
+                        <div class="confirm-row">
+                            <div class="confirm-label">產品分類</div>
+                            <div class="confirm-value">${category}</div>
+                        </div>
+                        <div class="confirm-row">
+                            <div class="confirm-label">產品備註</div>
+                            <div class="confirm-value">${remark}</div>
+                        </div>
+                        <div class="confirm-actions">
+                            <button type="button" class="btn btn-outline-secondary" id="cancel-confirm-btn">
+                                返回修改
+                            </button>
+                            <button type="button" class="btn btn-success" id="send-btn">
+                                <i class="bi bi-check2-circle me-1"></i>確認送出
+                            </button>
+                        </div>`;
+
+                    $("#showmsg .confirm-body").html(strHTML);
+                    // 顯示確認區後，將畫面移至確認區，方便使用者檢查資料
+                    $("html, body").animate({
+                        scrollTop: $("#showmsg").offset().top - 20
+                    }, 300);
+                } else {
+                    Swal.fire({
+                        title: "欄位錯誤!",
+                        text: "請檢查產品名稱、價格、分類及備註是否符合規定。",
+                        icon: "error"
+                    });
+                }
+            });
+
+            //返回修改：關閉確認區，不清除原本輸入資料
+            $("#showmsg").on("click", "#cancel-confirm-btn", function () {
+                $("#showmsg").addClass("d-none");
+                $("html, body").animate({
+                    scrollTop: $(".erp-card").offset().top - 15
+                }, 300);
+            });
+
+            //清除重填：重設欄位與驗證狀態
+            $("#reset-btn").on("click", function () {
+                $("#pname").val("");
+                $("#price").val("50");
+                $("#num").val("50");
+                $("#num-text").text("50");
+                $("#category").val("");
+                $("#remark").val("");
+                $("#pname, #price, #category, #remark").removeClass("is-valid is-invalid");
+                $("#showmsg").addClass("d-none");
+
+                flag_pname = false;
+                flag_price = true;
+                flag_category = false;
+                flag_remark = false;
+            });
+
+            //確認送出 #send-btn
+            $("#showmsg").on("click", "#send-btn", function () {
+                //搜集欄位資料
+                const pname = $("#pname").val();
+                const price = $("#price").val();
+                const num = $("#num").val();
+                const category = $("#category").val();
+                const remark = $("#remark").val();
+
+                //轉成 JSON 物件
+                const dataJSON = {
+                    "name": pname,
+                    "price": price,
+                    "num": num,
+                    "category": category,
+                    "remark": remark
+                };
+
+                console.log(dataJSON);
+                console.log(JSON.stringify(dataJSON));
+
+                //傳送資料至後端 API，執行新增動作
+                $.ajax({
+                    type: "POST",
+                    url: "http://localhost:3000/product",
+                    dataType: "json",
+                    data: JSON.stringify(dataJSON),
+                    contentType: "application/json",
+                    success: function (data) {
+                        console.log(data);
+                        Swal.fire({
+                            title: "新增成功",
+                            text: "產品資料已建立",
+                            icon: "success"
+                        });
+
+                        //showmsg 關閉
+                        $("#showmsg").addClass("d-none");
+
+                        //清除重設欄位
+                        $("#pname").val("");
+                        $("#price").val("50");
+                        $("#num").val("50");
+                        $("#num-text").text("50");
+                        $("#category").val("");
+                        $("#remark").val("");
+
+                        //重設驗證樣式
+                        $("#pname, #price, #category, #remark").removeClass("is-valid is-invalid");
+
+                        //重設旗標
+                        flag_pname = false;
+                        flag_price = true;
+                        flag_category = false;
+                        flag_remark = false;
+                    },
+                    error: function () {
+                        Swal.fire({
+                            title: "新增失敗",
+                            text: "無法連接後端 API，請確認 JSON Server 是否已啟動。",
+                            icon: "error"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
