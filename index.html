@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     :root {
@@ -674,7 +675,6 @@
       letter-spacing: 1px;
     }
 
-
     /* 入場禮物盒動畫 */
     .intro-screen {
       position: fixed;
@@ -1177,11 +1177,11 @@
       <section class="stats" aria-label="學習歷程統計">
         <div class="stat-card">
           <span class="stat-icon"><i class="fa-solid fa-folder-open"></i></span>
-          <div><span class="stat-number" id="workCount">15</span><span class="stat-label">作品收藏 WORKS</span></div>
+          <div><span class="stat-number" id="workCount">24</span><span class="stat-label">作品收藏 WORKS</span></div>
         </div>
         <div class="stat-card">
           <span class="stat-icon"><i class="fa-solid fa-layer-group"></i></span>
-          <div><span class="stat-number">06</span><span class="stat-label">學習分類 CATEGORIES</span></div>
+          <div><span class="stat-number" id="categoryCount">07</span><span class="stat-label">學習分類 CATEGORIES</span></div>
         </div>
         <div class="stat-card">
           <span class="stat-icon"><i class="fa-solid fa-star"></i></span>
@@ -1196,7 +1196,7 @@
             <h2>我的作品圖鑑</h2>
             <p>選擇一個學習任務，開啟你的作品旅程。</p>
           </div>
-          <span class="record-count"><i class="fa-solid fa-sparkles"></i> <span id="visibleCount">15</span>
+          <span class="record-count"><i class="fa-solid fa-sparkles"></i> <span id="visibleCount">24</span>
             RECORDS</span>
         </div>
 
@@ -1209,6 +1209,7 @@
             <button class="filter-btn" data-filter="flex" type="button">Flex</button>
             <button class="filter-btn" data-filter="forms" type="button">Forms</button>
             <button class="filter-btn" data-filter="spa" type="button">SPA / 動畫</button>
+            <button class="filter-btn" data-filter="vue" type="button">Vue.js</button>
           </div>
           <label class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
@@ -1321,13 +1322,23 @@
       bootstrap: { color: "#7352b4", bg: "#eee7ff" },
       flex: { color: "#34885a", bg: "#e1f4e7" },
       forms: { color: "#c46c26", bg: "#ffecd9" },
-      spa: { color: "#5472b8", bg: "#e6edff" }
+      spa: { color: "#5472b8", bg: "#e6edff" },
+      vue: { color: "#2e8555", bg: "#e3f7ec" }
     };
 
+    const fallbackColor = { color: "#d94b43", bg: "#ffe6e1" };
     const grid = document.getElementById("worksGrid");
     const searchInput = document.getElementById("searchInput");
     const visibleCount = document.getElementById("visibleCount");
     let activeFilter = "all";
+
+    function formatIconClass(icon) {
+      if (!icon) return "fa-solid fa-code";
+      if (icon.includes("fa-solid") || icon.includes("fa-regular") || icon.includes("fa-brands")) {
+        return icon;
+      }
+      return `fa-solid ${icon}`;
+    }
 
     function renderWorks() {
       const keyword = searchInput.value.trim().toLowerCase();
@@ -1346,7 +1357,7 @@
       }
 
       filtered.forEach((work, index) => {
-        const colors = palette[work.category];
+        const colors = palette[work.category] || fallbackColor;
         const card = document.createElement("article");
         card.className = "work-card";
         card.style.setProperty("--card-color", colors.color);
@@ -1355,7 +1366,7 @@
 
         const top = document.createElement("div");
         top.className = "card-top";
-        top.innerHTML = `<span class="work-icon"><i class="fa-solid ${work.icon}"></i></span><span class="work-number">NO. ${String(works.indexOf(work) + 1).padStart(2, "0")}</span>`;
+        top.innerHTML = `<span class="work-icon"><i class="${formatIconClass(work.icon)}"></i></span><span class="work-number">NO. ${String(works.indexOf(work) + 1).padStart(2, "0")}</span>`;
 
         const heading = document.createElement("h3");
         heading.textContent = work.title;
@@ -1391,8 +1402,11 @@
       });
     });
 
-    searchInput.addEventListener("input", renderWorks);
+    const uniqueCategories = new Set(works.map(work => work.category)).size;
+    document.getElementById("categoryCount").textContent = String(uniqueCategories).padStart(2, "0");
     document.getElementById("workCount").textContent = works.length;
+
+    searchInput.addEventListener("input", renderWorks);
     renderWorks();
   </script>
 </body>
