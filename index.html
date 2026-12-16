@@ -30,7 +30,9 @@
       --shadow: 0 18px 45px rgba(9, 16, 34, .16);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -1293,7 +1295,7 @@
       <section class="stats" aria-label="學習歷程統計">
         <div class="stat-card">
           <span class="stat-icon"><i class="fa-solid fa-folder-open"></i></span>
-          <div><span class="stat-number" id="workCount">24</span><span class="stat-label">作品收藏 WORKS</span></div>
+          <div><span class="stat-number" id="workCount">25</span><span class="stat-label">作品收藏 WORKS</span></div>
         </div>
         <div class="stat-card">
           <span class="stat-icon"><i class="fa-solid fa-layer-group"></i></span>
@@ -1328,7 +1330,7 @@
             <h2>魔法修煉圖鑑</h2>
             <p>記錄每一步切版、表單、動畫與前端框架的修煉足跡。</p>
           </div>
-          <span class="record-count"><i class="fa-solid fa-sparkles"></i> <span id="visibleCount">20</span>
+          <span class="record-count"><i class="fa-solid fa-sparkles"></i> <span id="visibleCount">21</span>
             RECORDS</span>
         </div>
 
@@ -1418,13 +1420,13 @@
         href: "https://easel-logo-76408485.figma.site"
       },
       {
-        title: "Vue.js 待辦清單",
-        date: "2026.12.10",
+        title: "Vue.js 待辦清單（會員版・米奇風格 AI）",
+        date: "2026.12.16",
         category: "vue",
-        tag: "Vue.js",
-        icon: "fa-list-check",
-        desc: "使用 Vue.js 實作待辦事項的新增、勾選完成、篩選與刪除功能。",
-        href: "./20261210-Vuejs-todos.html"
+        tag: "Vue.js / AI",
+        icon: "fa-user-check",
+        desc: "搭配會員驗證與迪士尼米奇＆布魯托主題介面延伸的 Vue.js 待辦清單。",
+        href: "./20261216-Vuejs-todos-use-member-AI.html"
       },
       {
         title: "CH8 表單 CRUD 產品與庫存列表（Flask API）",
@@ -1437,7 +1439,7 @@
       }
     ];
 
-    // 群組二：魔法修煉圖鑑（其餘 20 個練習與作業作品）
+    // 群組二：魔法修煉圖鑑
     const archiveWorks = [
       { title: "HTML and CSS 排版練習", date: "2026.09.23", category: "html", tag: "HTML & CSS", icon: "fa-code", desc: "練習 HTML 結構與 CSS 基礎排版，建立網頁設計的第一步。", href: "./20260923-ex01-ai01.html" },
 
@@ -1476,6 +1478,8 @@
       { title: "Vue.js 基礎練習", date: "2026.12.09", category: "vue", tag: "Vue.js", icon: "fa-brands fa-vuejs", desc: "認識 Vue.js 響應式資料綁定、指令與基礎元件互動運作。", href: "./20261209-Vuejs.html" },
 
       { title: "Vue.js 互動練習 01", date: "2026.12.09", category: "vue", tag: "Vue.js", icon: "fa-sliders", desc: "運用 Vue.js 狀態管理與事件處理，實作動態畫面更新。", href: "./20261209-Vuejs-ex01.html" },
+
+      { title: "Vue.js 待辦清單", date: "2026.12.10", category: "vue", tag: "Vue.js", icon: "fa-list-check", desc: "使用 Vue.js 實作待辦事項的新增、勾選完成、篩選與刪除功能。", href: "./20261210-Vuejs-todos.html" },
 
       { title: "Vue.js 待辦清單（會員版）", date: "2026.12.10", category: "vue", tag: "Vue.js", icon: "fa-user-check", desc: "延伸待辦清單功能並整合會員身份／狀態互動邏輯。", href: "./20261210-Vuejs-todos-use-member.html" }
     ];
