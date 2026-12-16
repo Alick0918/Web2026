@@ -532,6 +532,11 @@
       animation: cardIn .35s ease both;
     }
 
+    .work-card.is-pinned {
+      border-color: rgba(242, 140, 40, .55);
+      box-shadow: 0 10px 24px rgba(242, 140, 40, .12);
+    }
+
     @keyframes cardIn {
       from {
         opacity: 0;
@@ -588,9 +593,25 @@
     }
 
     .work-number {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       color: #a6a6ae;
       font: 600 11px Fredoka, sans-serif;
       letter-spacing: 1px;
+    }
+
+    .pin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      margin-right: 4px;
+      color: #7a4908;
+      background: #ffe8b3;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
     }
 
     .work-card h3 {
@@ -1265,7 +1286,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // 作品資料：保留原始檔名與相對路徑，新增作品時可直接在此陣列加入資料。
+    // 作品資料：保留原始檔名與相對路徑，可使用 pinOrder 釘選在最前面。
     const works = [
       { title: "HTML and CSS 排版練習", date: "2026.09.23", category: "html", tag: "HTML & CSS", icon: "fa-code", desc: "練習 HTML 結構與 CSS 基礎排版，建立網頁設計的第一步。", href: "./20260923-ex01-ai01.html" },
 
@@ -1295,9 +1316,9 @@
 
       { title: "HW－SPA 形象官網設計與動畫應用", date: "作業作品", category: "spa", tag: "SPA / Homework", icon: "fa-chess-rook", desc: "整合單頁式網站設計、視覺風格與動畫應用。", href: "./HW - SPA 形象官網設計與動畫應用.html" },
 
-      { title: "HW－SPA 形象官網設計與動畫應用 AI ", date: "作業作品", category: "spa", tag: "SPA / AI", icon: "fa-star", desc: "運用 AI 輔助完成形象官網的設計與呈現。", href: "./HW - SPA 形象官網設計與動畫應用_Ai.html" },
+      { title: "HW－SPA 形象官網設計與動畫應用 AI ", date: "作業作品", category: "spa", tag: "SPA / AI", icon: "fa-star", pinOrder: 1, desc: "運用 AI 輔助完成形象官網的設計與呈現。", href: "./HW - SPA 形象官網設計與動畫應用_Ai.html" },
 
-      { title: "FIGMA - 異界幻獸物語 ", date: "作業作品", category: "spa", tag: "FIGMA 結合 SPA / AI", icon: "fa-star", desc: "運用 AI 輔助完成奇幻風格遊戲形象官網的設計與互動呈現，以星空與魔法為主題，打造結合幻獸召喚、角色養成與冒險任務的遊戲體驗。透過多層次頁面設計與互動功能，呈現完整的遊戲世界觀與操作流程。", href: "https://easel-logo-76408485.figma.site" },
+      { title: "FIGMA - 異界幻獸物語 ", date: "作業作品", category: "spa", tag: "FIGMA 結合 SPA / AI", icon: "fa-star", pinOrder: 2, desc: "運用 AI 輔助完成奇幻風格遊戲形象官網的設計與互動呈現，以星空與魔法為主題，打造結合幻獸召喚、角色養成與冒險任務的遊戲體驗。透過多層次頁面設計與互動功能，呈現完整的遊戲世界觀與操作流程。", href: "https://easel-logo-76408485.figma.site" },
 
       { title: "CH8 表單 CRUD 產品建檔（Flask API）", date: "作業作品", category: "forms", tag: "CRUD / Flask API", icon: "fa-square-plus", desc: "搭配 Flask API 完成產品建檔表單驗證、確認面板與 POST 新增資料功能。", href: "./20261127-ch8-forms-CRUD-C-AI-use-FlaskAPI.html" },
 
@@ -1340,13 +1361,25 @@
       return `fa-solid ${icon}`;
     }
 
+    function getPinRank(work) {
+      if (typeof work.pinOrder === "number") return work.pinOrder;
+      return work.pinned ? 99 : Infinity;
+    }
+
     function renderWorks() {
       const keyword = searchInput.value.trim().toLowerCase();
-      const filtered = works.filter(work => {
-        const matchesCategory = activeFilter === "all" || work.category === activeFilter;
-        const matchesKeyword = `${work.title} ${work.tag} ${work.desc}`.toLowerCase().includes(keyword);
-        return matchesCategory && matchesKeyword;
-      });
+      const filtered = works
+        .filter(work => {
+          const matchesCategory = activeFilter === "all" || work.category === activeFilter;
+          const matchesKeyword = `${work.title} ${work.tag} ${work.desc}`.toLowerCase().includes(keyword);
+          return matchesCategory && matchesKeyword;
+        })
+        .sort((a, b) => {
+          const rankA = getPinRank(a);
+          const rankB = getPinRank(b);
+          if (rankA !== rankB) return rankA - rankB;
+          return works.indexOf(a) - works.indexOf(b);
+        });
 
       visibleCount.textContent = filtered.length;
       grid.innerHTML = "";
@@ -1358,15 +1391,20 @@
 
       filtered.forEach((work, index) => {
         const colors = palette[work.category] || fallbackColor;
+        const isPinned = Boolean(work.pinned || typeof work.pinOrder === "number");
         const card = document.createElement("article");
-        card.className = "work-card";
+        card.className = isPinned ? "work-card is-pinned" : "work-card";
         card.style.setProperty("--card-color", colors.color);
         card.style.setProperty("--card-accent", colors.bg);
         card.style.animationDelay = `${Math.min(index * 35, 280)}ms`;
 
         const top = document.createElement("div");
         top.className = "card-top";
-        top.innerHTML = `<span class="work-icon"><i class="${formatIconClass(work.icon)}"></i></span><span class="work-number">NO. ${String(works.indexOf(work) + 1).padStart(2, "0")}</span>`;
+        const originalNo = `NO. ${String(works.indexOf(work) + 1).padStart(2, "0")}`;
+        const pinBadge = isPinned
+          ? `<span class="pin-badge"><i class="fa-solid fa-thumbtack"></i> PINNED</span> `
+          : "";
+        top.innerHTML = `<span class="work-icon"><i class="${formatIconClass(work.icon)}"></i></span><span class="work-number">${pinBadge}${originalNo}</span>`;
 
         const heading = document.createElement("h3");
         heading.textContent = work.title;
