@@ -356,7 +356,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 15px;
-      margin-bottom: 70px;
+      margin-bottom: 52px;
     }
 
     .stat-card {
@@ -403,7 +403,114 @@
       letter-spacing: 1px;
     }
 
-    /* 作品區 */
+    /* 區塊一：奇幻重點篇章 */
+    .highlights-section {
+      position: relative;
+      padding: 42px clamp(18px, 4vw, 48px) 46px;
+      margin: 0 0 34px;
+      overflow: hidden;
+      color: var(--white);
+      border: 1px solid rgba(248, 217, 120, .3);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 92% 14%, rgba(248, 217, 120, .18), transparent 28%),
+        radial-gradient(circle at 8% 88%, rgba(146, 116, 200, .24), transparent 34%),
+        linear-gradient(135deg, rgba(29, 45, 76, .96), rgba(18, 30, 56, .98));
+      box-shadow: 0 22px 55px rgba(5, 10, 24, .28);
+    }
+
+    .highlights-section .section-kicker {
+      color: var(--magic-gold);
+    }
+
+    .highlights-section .section-heading h2 {
+      color: var(--white);
+    }
+
+    .highlights-section .section-heading p {
+      color: #c8d3e8;
+    }
+
+    .highlights-section .record-count {
+      color: var(--magic-blue);
+      background: var(--magic-gold);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .highlight-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 235px;
+      padding: 22px 24px;
+      overflow: hidden;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fffdf7, #fff7e6);
+      border: 2px solid rgba(248, 217, 120, .65);
+      border-radius: 22px;
+      box-shadow: 0 14px 30px rgba(8, 14, 30, .22);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      animation: cardIn .35s ease both;
+    }
+
+    .highlight-card::after {
+      content: "";
+      position: absolute;
+      top: -36px;
+      right: -36px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--card-accent, #ffe3df);
+      opacity: .55;
+      transition: transform .3s;
+    }
+
+    .highlight-card:hover {
+      z-index: 1;
+      transform: translateY(-6px);
+      border-color: var(--mickey-yellow);
+      box-shadow: 0 20px 38px rgba(8, 14, 30, .32);
+    }
+
+    .highlight-card:hover::after {
+      transform: scale(1.45);
+    }
+
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      color: #6f4506;
+      background: linear-gradient(135deg, #ffe7a3, #ffd56b);
+      border-radius: 999px;
+      font: 700 10px Fredoka, sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .highlight-card h3 {
+      margin-bottom: 8px;
+      color: #1f2333;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .highlight-card p {
+      flex: 1;
+      margin-bottom: 16px;
+      color: #636778;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    /* 區塊二：魔法修煉圖鑑 */
     .works-section {
       padding: 48px clamp(18px, 4vw, 48px) 54px;
       margin: 0 0 46px;
@@ -532,11 +639,6 @@
       animation: cardIn .35s ease both;
     }
 
-    .work-card.is-pinned {
-      border-color: rgba(242, 140, 40, .55);
-      box-shadow: 0 10px 24px rgba(242, 140, 40, .12);
-    }
-
     @keyframes cardIn {
       from {
         opacity: 0;
@@ -599,19 +701,6 @@
       color: #a6a6ae;
       font: 600 11px Fredoka, sans-serif;
       letter-spacing: 1px;
-    }
-
-    .pin-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
-      margin-right: 4px;
-      color: #7a4908;
-      background: #ffe8b3;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
     }
 
     .work-card h3 {
@@ -993,6 +1082,10 @@
         padding: 38px 34px;
       }
 
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+
       .works-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1067,7 +1160,7 @@
 
       .stats {
         gap: 8px;
-        margin-bottom: 45px;
+        margin-bottom: 34px;
       }
 
       .stat-card {
@@ -1092,9 +1185,10 @@
         font-size: 9px;
       }
 
+      .highlights-section,
       .works-section {
         padding: 30px 16px 34px;
-        margin-bottom: 30px;
+        margin-bottom: 24px;
         border-radius: 22px;
       }
 
@@ -1171,8 +1265,9 @@
       </a>
       <nav class="top-nav" aria-label="主要導覽">
         <a href="#home">首頁</a>
-        <a href="#works">作品圖鑑</a>
-        <a class="nav-cta" href="#works">開始探索 <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#highlights">奇幻重點篇章</a>
+        <a href="#works">魔法修煉圖鑑</a>
+        <a class="nav-cta" href="#highlights">開始探索 <i class="fa-solid fa-arrow-right"></i></a>
       </nav>
     </header>
 
@@ -1183,8 +1278,8 @@
           <h1>每一次練習，<br>都是一場<span class="highlight">奇妙冒險</span></h1>
           <p class="hero-copy">歡迎來到我的學習歷程！從 HTML、CSS 到 JavaScript 與 Bootstrap，收藏每一次嘗試、每一份作品，持續解鎖新的網頁設計技能。</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#works"><i class="fa-solid fa-play"></i> 開始探索作品</a>
-            <a class="btn btn-ghost" href="#works"><i class="fa-solid fa-book-open"></i> 查看學習圖鑑</a>
+            <a class="btn btn-primary" href="#highlights"><i class="fa-solid fa-wand-sparkles"></i> 探索奇幻重點篇章</a>
+            <a class="btn btn-ghost" href="#works"><i class="fa-solid fa-book-open"></i> 查看魔法修煉圖鑑</a>
           </div>
         </div>
         <div class="hero-art" aria-label="魔法城堡裝飾">
@@ -1210,20 +1305,36 @@
         </div>
       </section>
 
+      <!-- 群組一：奇幻重點篇章 -->
+      <section class="highlights-section" id="highlights">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">✦ MAGIC HIGHLIGHTS</div>
+            <h2>奇幻重點篇章</h2>
+            <p>精選旅程中的四個代表作，匯集視覺設計、前後端資料串接與互動開發成果。</p>
+          </div>
+          <span class="record-count"><i class="fa-solid fa-crown"></i> <span id="highlightCount">04</span>
+            CHAPTERS</span>
+        </div>
+
+        <div class="highlights-grid" id="highlightsGrid"></div>
+      </section>
+
+      <!-- 群組二：魔法修煉圖鑑 -->
       <section class="works-section" id="works">
         <div class="section-heading">
           <div>
-            <div class="section-kicker">✦ MAGIC WORKS ARCHIVE</div>
-            <h2>我的作品圖鑑</h2>
-            <p>選擇一個學習任務，開啟你的作品旅程。</p>
+            <div class="section-kicker">✦ SPELLBOOK ARCHIVE</div>
+            <h2>魔法修煉圖鑑</h2>
+            <p>記錄每一步切版、表單、動畫與前端框架的修煉足跡。</p>
           </div>
-          <span class="record-count"><i class="fa-solid fa-sparkles"></i> <span id="visibleCount">24</span>
+          <span class="record-count"><i class="fa-solid fa-sparkles"></i> <span id="visibleCount">20</span>
             RECORDS</span>
         </div>
 
         <div class="toolbar">
           <div class="filters" role="group" aria-label="作品分類篩選">
-            <button class="filter-btn active" data-filter="all" type="button">全部作品</button>
+            <button class="filter-btn active" data-filter="all" type="button">全部修煉</button>
             <button class="filter-btn" data-filter="html" type="button">HTML & CSS</button>
             <button class="filter-btn" data-filter="js" type="button">JavaScript</button>
             <button class="filter-btn" data-filter="bootstrap" type="button">Bootstrap</button>
@@ -1234,7 +1345,7 @@
           </div>
           <label class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input id="searchInput" type="search" placeholder="搜尋作品名稱..." aria-label="搜尋作品名稱">
+            <input id="searchInput" type="search" placeholder="搜尋修煉作品名稱..." aria-label="搜尋修煉作品名稱">
           </label>
         </div>
 
@@ -1286,8 +1397,48 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // 作品資料：保留原始檔名與相對路徑，可使用 pinOrder 釘選在最前面。
-    const works = [
+    // 群組一：奇幻重點篇章（4 個指定代表作）
+    const highlightWorks = [
+      {
+        title: "HW－SPA 形象官網設計與動畫應用 AI ",
+        date: "作業作品",
+        category: "spa",
+        tag: "SPA / AI",
+        icon: "fa-star",
+        desc: "運用 AI 輔助完成形象官網的設計與呈現。",
+        href: "./HW - SPA 形象官網設計與動畫應用_Ai.html"
+      },
+      {
+        title: "FIGMA - 異界幻獸物語 ",
+        date: "作業作品",
+        category: "spa",
+        tag: "FIGMA 結合 SPA / AI",
+        icon: "fa-star",
+        desc: "運用 AI 輔助完成奇幻風格遊戲形象官網的設計與互動呈現，以星空與魔法為主題，打造結合幻獸召喚、角色養成與冒險任務的遊戲體驗。透過多層次頁面設計與互動功能，呈現完整的遊戲世界觀與操作流程。",
+        href: "https://easel-logo-76408485.figma.site"
+      },
+      {
+        title: "Vue.js 待辦清單",
+        date: "2026.12.10",
+        category: "vue",
+        tag: "Vue.js",
+        icon: "fa-list-check",
+        desc: "使用 Vue.js 實作待辦事項的新增、勾選完成、篩選與刪除功能。",
+        href: "./20261210-Vuejs-todos.html"
+      },
+      {
+        title: "CH8 表單 CRUD 產品與庫存列表（Flask API）",
+        date: "作業作品",
+        category: "forms",
+        tag: "CRUD / Flask API",
+        icon: "fa-boxes-stacked",
+        desc: "串接 Flask API 呈現產品列表、庫存統計卡片、分頁、PATCH 更新與 DELETE 刪除。",
+        href: "./20261127-ch8-forms-CRUD-R-AI-use-FlaskAPI.html"
+      }
+    ];
+
+    // 群組二：魔法修煉圖鑑（其餘 20 個練習與作業作品）
+    const archiveWorks = [
       { title: "HTML and CSS 排版練習", date: "2026.09.23", category: "html", tag: "HTML & CSS", icon: "fa-code", desc: "練習 HTML 結構與 CSS 基礎排版，建立網頁設計的第一步。", href: "./20260923-ex01-ai01.html" },
 
       { title: "JS 語法練習－旅遊美食 OpenData", date: "2026.09.30", category: "js", tag: "JavaScript", icon: "fa-map-location-dot", desc: "運用 JavaScript 串接 OpenData，呈現旅遊與美食資訊。", href: "./20260630-JavaScript-travelfood-ai01.html" },
@@ -1316,13 +1467,7 @@
 
       { title: "HW－SPA 形象官網設計與動畫應用", date: "作業作品", category: "spa", tag: "SPA / Homework", icon: "fa-chess-rook", desc: "整合單頁式網站設計、視覺風格與動畫應用。", href: "./HW - SPA 形象官網設計與動畫應用.html" },
 
-      { title: "HW－SPA 形象官網設計與動畫應用 AI ", date: "作業作品", category: "spa", tag: "SPA / AI", icon: "fa-star", pinOrder: 1, desc: "運用 AI 輔助完成形象官網的設計與呈現。", href: "./HW - SPA 形象官網設計與動畫應用_Ai.html" },
-
-      { title: "FIGMA - 異界幻獸物語 ", date: "作業作品", category: "spa", tag: "FIGMA 結合 SPA / AI", icon: "fa-star", pinOrder: 2, desc: "運用 AI 輔助完成奇幻風格遊戲形象官網的設計與互動呈現，以星空與魔法為主題，打造結合幻獸召喚、角色養成與冒險任務的遊戲體驗。透過多層次頁面設計與互動功能，呈現完整的遊戲世界觀與操作流程。", href: "https://easel-logo-76408485.figma.site" },
-
       { title: "CH8 表單 CRUD 產品建檔（Flask API）", date: "作業作品", category: "forms", tag: "CRUD / Flask API", icon: "fa-square-plus", desc: "搭配 Flask API 完成產品建檔表單驗證、確認面板與 POST 新增資料功能。", href: "./20261127-ch8-forms-CRUD-C-AI-use-FlaskAPI.html" },
-
-      { title: "CH8 表單 CRUD 產品與庫存列表（Flask API）", date: "作業作品", category: "forms", tag: "CRUD / Flask API", icon: "fa-boxes-stacked", desc: "串接 Flask API 呈現產品列表、庫存統計卡片、分頁、PATCH 更新與 DELETE 刪除。", href: "./20261127-ch8-forms-CRUD-R-AI-use-FlaskAPI.html" },
 
       { title: "CH8 表單 CRUD 新增練習 AI", date: "2026.11.26", category: "forms", tag: "CRUD / AI", icon: "fa-file-circle-plus", desc: "透過 AI 輔助練習表單新增（Create）操作流程與資料互動。", href: "./20261126-ch8-forms-CRUD-C-AI.html" },
 
@@ -1331,8 +1476,6 @@
       { title: "Vue.js 基礎練習", date: "2026.12.09", category: "vue", tag: "Vue.js", icon: "fa-brands fa-vuejs", desc: "認識 Vue.js 響應式資料綁定、指令與基礎元件互動運作。", href: "./20261209-Vuejs.html" },
 
       { title: "Vue.js 互動練習 01", date: "2026.12.09", category: "vue", tag: "Vue.js", icon: "fa-sliders", desc: "運用 Vue.js 狀態管理與事件處理，實作動態畫面更新。", href: "./20261209-Vuejs-ex01.html" },
-
-      { title: "Vue.js 待辦清單", date: "2026.12.10", category: "vue", tag: "Vue.js", icon: "fa-list-check", desc: "使用 Vue.js 實作待辦事項的新增、勾選完成、篩選與刪除功能。", href: "./20261210-Vuejs-todos.html" },
 
       { title: "Vue.js 待辦清單（會員版）", date: "2026.12.10", category: "vue", tag: "Vue.js", icon: "fa-user-check", desc: "延伸待辦清單功能並整合會員身份／狀態互動邏輯。", href: "./20261210-Vuejs-todos-use-member.html" }
     ];
@@ -1348,6 +1491,7 @@
     };
 
     const fallbackColor = { color: "#d94b43", bg: "#ffe6e1" };
+    const highlightsGrid = document.getElementById("highlightsGrid");
     const grid = document.getElementById("worksGrid");
     const searchInput = document.getElementById("searchInput");
     const visibleCount = document.getElementById("visibleCount");
@@ -1361,50 +1505,79 @@
       return `fa-solid ${icon}`;
     }
 
-    function getPinRank(work) {
-      if (typeof work.pinOrder === "number") return work.pinOrder;
-      return work.pinned ? 99 : Infinity;
+    function renderHighlights() {
+      document.getElementById("highlightCount").textContent = String(highlightWorks.length).padStart(2, "0");
+      highlightsGrid.innerHTML = "";
+
+      highlightWorks.forEach((work, index) => {
+        const colors = palette[work.category] || fallbackColor;
+        const card = document.createElement("article");
+        card.className = "highlight-card";
+        card.style.setProperty("--card-color", colors.color);
+        card.style.setProperty("--card-accent", colors.bg);
+        card.style.animationDelay = `${index * 60}ms`;
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        const chapterNo = `CHAPTER ${String(index + 1).padStart(2, "0")}`;
+        top.innerHTML = `
+          <span class="work-icon"><i class="${formatIconClass(work.icon)}"></i></span>
+          <span class="chapter-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> ${chapterNo}</span>
+        `;
+
+        const heading = document.createElement("h3");
+        heading.textContent = work.title;
+        const description = document.createElement("p");
+        description.textContent = work.desc;
+
+        const bottom = document.createElement("div");
+        bottom.className = "card-bottom";
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = work.tag;
+
+        const link = document.createElement("a");
+        link.className = "work-link";
+        link.href = work.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.innerHTML = '開啟篇章 <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+        link.setAttribute("aria-label", `開啟重點篇章：${work.title}`);
+
+        bottom.append(tag, link);
+        card.append(top, heading, description, bottom);
+        highlightsGrid.appendChild(card);
+      });
     }
 
     function renderWorks() {
       const keyword = searchInput.value.trim().toLowerCase();
-      const filtered = works
-        .filter(work => {
-          const matchesCategory = activeFilter === "all" || work.category === activeFilter;
-          const matchesKeyword = `${work.title} ${work.tag} ${work.desc}`.toLowerCase().includes(keyword);
-          return matchesCategory && matchesKeyword;
-        })
-        .sort((a, b) => {
-          const rankA = getPinRank(a);
-          const rankB = getPinRank(b);
-          if (rankA !== rankB) return rankA - rankB;
-          return works.indexOf(a) - works.indexOf(b);
-        });
+      const filtered = archiveWorks.filter(work => {
+        const matchesCategory = activeFilter === "all" || work.category === activeFilter;
+        const matchesKeyword = `${work.title} ${work.tag} ${work.desc}`.toLowerCase().includes(keyword);
+        return matchesCategory && matchesKeyword;
+      });
 
       visibleCount.textContent = filtered.length;
       grid.innerHTML = "";
 
       if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-magnifying-glass"></i>找不到符合條件的作品，試試其他關鍵字吧！</div>';
+        grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-magnifying-glass"></i>找不到符合條件的修煉作品，試試其他關鍵字吧！</div>';
         return;
       }
 
       filtered.forEach((work, index) => {
         const colors = palette[work.category] || fallbackColor;
-        const isPinned = Boolean(work.pinned || typeof work.pinOrder === "number");
         const card = document.createElement("article");
-        card.className = isPinned ? "work-card is-pinned" : "work-card";
+        card.className = "work-card";
         card.style.setProperty("--card-color", colors.color);
         card.style.setProperty("--card-accent", colors.bg);
         card.style.animationDelay = `${Math.min(index * 35, 280)}ms`;
 
         const top = document.createElement("div");
         top.className = "card-top";
-        const originalNo = `NO. ${String(works.indexOf(work) + 1).padStart(2, "0")}`;
-        const pinBadge = isPinned
-          ? `<span class="pin-badge"><i class="fa-solid fa-thumbtack"></i> PINNED</span> `
-          : "";
-        top.innerHTML = `<span class="work-icon"><i class="${formatIconClass(work.icon)}"></i></span><span class="work-number">${pinBadge}${originalNo}</span>`;
+        const originalNo = `NO. ${String(archiveWorks.indexOf(work) + 1).padStart(2, "0")}`;
+        top.innerHTML = `<span class="work-icon"><i class="${formatIconClass(work.icon)}"></i></span><span class="work-number">${originalNo}</span>`;
 
         const heading = document.createElement("h3");
         heading.textContent = work.title;
@@ -1440,11 +1613,13 @@
       });
     });
 
-    const uniqueCategories = new Set(works.map(work => work.category)).size;
+    const allWorks = [...highlightWorks, ...archiveWorks];
+    const uniqueCategories = new Set(allWorks.map(work => work.category)).size;
     document.getElementById("categoryCount").textContent = String(uniqueCategories).padStart(2, "0");
-    document.getElementById("workCount").textContent = works.length;
+    document.getElementById("workCount").textContent = allWorks.length;
 
     searchInput.addEventListener("input", renderWorks);
+    renderHighlights();
     renderWorks();
   </script>
 </body>

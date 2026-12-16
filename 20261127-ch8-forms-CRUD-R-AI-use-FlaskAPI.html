@@ -599,7 +599,7 @@
 </head>
 
 <body>
-    <!-- 保留原本 Navbar 架構與連結 -->
+    <!-- 保留原本 Navbar 架構並改為同層相對路徑 -->
     <nav class="navbar navbar-expand-lg bg-body-tertiary bg-dark navbar-dark erp-navbar">
         <div class="container-fluid">
             <a class="navbar-brand" href="#">
@@ -620,12 +620,12 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/20261127-ch8-forms-CRUD-C-AI-use-FlaskAPI.html">
+                        <a class="nav-link" href="20261127-ch8-forms-CRUD-C-AI-use-FlaskAPI.html">
                             <i class="fa-solid fa-square-plus me-1"></i>產品建檔
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="/20261127-ch8-forms-CRUD-R-AI-use-FlaskAPI.html">
+                        <a class="nav-link active" href="20261127-ch8-forms-CRUD-R-AI-use-FlaskAPI.html">
                             <i class="fa-solid fa-boxes-stacked me-1"></i>產品列表
                         </a>
                     </li>
@@ -926,7 +926,8 @@
             });
 
             // 監聽點擊頁碼
-            $("#pageList").on("click", ".page-link", function () {
+            $("#pageList").on("click", ".page-link", function (e) {
+                e.preventDefault();
                 console.log($(this).data("page"));
                 page = Number($(this).data("page"));
 
